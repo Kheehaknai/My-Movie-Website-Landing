@@ -1,0 +1,1429 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,303;1,14..32,303&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #ff3700; /* สีส้มแดงที่ตั้งไว้ */
+}
+
+/* ลบสระอิหน้า body ออกแล้ว */
+body {
+    background: #000000;
+    font-family: "Inter", sans-serif;
+    color: #000000; /* เพิ่มให้ตัวอักษรพื้นฐานเป็นสีขาว */
+}
+
+header {
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 100px;
+    z-index: 1000; /* เพิ่มเพื่อให้ header อยู่ด้านบนสุดเสมอ */
+}
+
+.logo {
+    text-decoration: none; /* ลบเส้นใต้ลิงก์ */
+    font-size: 40px;
+    color: #ffffff; /* ลองใช้สีส้มที่ตั้งไว้ใน :root ดูครับ */
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+
+.nav {
+    display: flex;
+}
+
+.nav li {
+    list-style: none;
+    margin: 0 10px;
+}
+
+.nav li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav li:hover a {
+    color: var(--primary);
+}
+
+.search {
+    position: relative;
+    width: 300px;
+    height: 40px;
+}
+
+.search input {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    color: #ffffff;
+    background: transparent;
+    border: 1 solid rgb(255, 255, 255, 0.5);
+    outline: none;
+    border-radius: 4px;
+    padding: 0 10px 0 45px !important;
+    backdrop-filter: blur(10px);
+}
+
+.search input::placeholder {
+    color: #ffffff;
+}
+
+.search i {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 10px;
+    padding-right: 10px;
+    color: #ffffff;
+    border-right: 1px solid#ffffff;
+}
+
+.banner {
+    
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    margin-top: 0;
+    padding-top: 0;
+    padding: 0 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: url('./movies/bg-little-mermaid.jpg') no-repeat;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    transition: 0.5s;
+    /* สำคัญมาก */
+    flex-wrap: nowrap;   /* ❗️ห้ามตกบรรทัด */
+
+}
+
+
+.banner::before {
+    position: absolute;
+    content: '';
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+
+.content {
+
+    height: 360px;
+    overflow: hidden;
+   /* position: relative;
+    max-width: 550px;
+    transition: 0.5s;*/
+}
+
+
+
+.content .active {
+    display: block;
+    visibility: visible;
+    transform: scale(1);
+    transition: 0.5s;
+}
+
+
+.movie-title {
+    max-width: 250px;
+}
+
+.banner .content h4 {
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 400;
+    font-size: 30px;
+}
+
+.banner .content h4 span {
+    padding: 0 10px;
+    border-right: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+
+/* เล็งไปที่ span ตัวที่สอง (ซึ่งก็คือเลข 12+) */
+.banner .content h4 span:nth-child(2) {
+    background: var(--primary); /* สีแดงส้มที่คุณตั้งไว้ */
+    color: #ffffff;
+    padding: 0 8px;
+    display: inline-block;
+    border-radius: 2px;
+    margin: 0 5px; /* เพิ่มระยะห่างซ้ายขวา */
+    border-right: none; /* ลบเส้นคั่นของตัวเองออก */
+    font-style: italic; /* สั่งให้ตัวอักษรเอียง */
+}
+
+
+.banner .content h4 span i {
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 18px;  /* ลดขนาดตัวเลข 12+ */
+    padding: 2px 6px; /* ลดช่องว่างในกรอบให้เล็กลง */
+    display: inline-block;
+    border-radius: 2px;
+    font-style: normal; /* ทำให้ตัวเลขตั้งตรง ไม่เอียงตามแท็ก i */
+}
+
+
+.banner .content p {
+    font-size: 14px; /* ปรับลดลงจากเดิม */
+    font-weight: 300;
+    line-height: 1.5em; /* เพิ่มระยะห่างบรรทัดนิดนึงจะทำให้อ่านง่ายและดูสะอาดตาขึ้น */
+    color: #ffffff;
+    margin: 10px 0 20px;
+    max-width: 450px; /* บีบความกว้างให้ข้อความดูเป็นบล็อกเล็กลง */
+}
+
+.banner .content img {
+    max-width: 200px; /* ลองเริ่มที่ 200px ถ้ายังใหญ่ไปให้ลดเหลือ 150px ครับ */
+    height: autos;     /* สั่งให้ความสูงลดลงตามสัดส่วน ภาพจะได้ไม่เบี้ยว */
+    margin-bottom: 10px; /* เพิ่มระยะห่างจากตัวหนังสือด้านล่างนิดนึง */
+}
+
+.banner .carousel-box {
+
+   position: relative;
+    width: 50%;
+    min-width: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    box-shadow: 20px 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 10px;
+    right: -30px;
+}
+
+
+.carousel {
+    position: relative;
+    height: 450px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* หัวใจของมิติ 3D */
+    perspective: 1500px; 
+    transform-style: preserve-3d;
+}
+
+
+.carousel-box {
+    position: absolute;        /* แยกออกจาก flow ทันที */
+    top: 50%;                  /* ขึ้นไปเสมอ content */
+    right: 100px;              /* ชิดขวาเหมือน padding banner */
+    transform: translate(500px, -65%);; /* จัดให้อยู่กึ่งกลางแนวตั้ง */
+
+    width: 600px;              /* ล็อกขนาด */
+    height: 500px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 5;
+}
+
+.carousel .carousel-item {
+    position: absolute;
+    width: 220px;
+    height: 320px;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* จังหวะการเลื่อนที่สมูทกว่าเดิม */
+    
+}
+
+
+/* เอฟเฟกต์เมื่อรูปภาพถูก Focus หรือ Active (ใช้ร่วมกับ JS ของคุณ) */
+.carousel .carousel-item.active {
+    filter: brightness(1);
+    transform: translateZ(150px); /* ดันรูปหลักให้ลอยเด่นออกมา */
+    z-index: 10;
+}
+
+
+.carousel .carousel-item img {
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    border: 2px solid rgba(255,255,255,0.2);
+    transition: transform 0.3s ease;
+}
+
+
+/* จัดการตำแหน่งของปุ่ม Watch Trailer */
+.play {
+    position: absolute;
+    /* ปรับค่าเหล่านี้เพื่อขยับปุ่มไปตรงสะดือนางเงือก */
+    bottom: 50px;  /* ดันจากด้านล่างขึ้นมาประมาณ 40% ของความสูงหน้าจอ */
+    left: 100px;
+    display: inline-flex;
+    justify-content: flex-start;
+    align-items: center;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 1px;
+    font-size: 1.2rem;
+    cursor: pointer !important;
+    transition: 0.3s;
+    z-index: 10; /* เพิ่มบรรทัดนี้เพื่อให้ปุ่มอยู่เลเยอร์ด้านบน */
+}
+
+
+.play i {
+    margin-right: 10px;
+    font-size: 40px;
+    cursor: pointer !important;
+}
+
+
+.play:hover {
+    color: var(--primary); /* เวลาเอาเมาส์วางให้เปลี่ยนสี */
+}
+
+
+.sci {
+    position: absolute;
+    bottom: 50px;
+    right: 100px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+
+.sci a {
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 1px;
+    font-size: 25px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+
+.sci a:hover {
+    color: var(--primary);
+}
+
+.trailer {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.trailer .active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.trailer video {
+    max-width: 900px;
+    outline: none;
+}
+
+.close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    cursor: pointer;
+    filter: invert(1);
+    max-width: 30px;
+}
+
+.button a {
+    padding: 10px 25px;
+    background: var(--primary); /* สีส้ม */
+    color: #ffffff;
+    text-decoration: none;
+    margin-right: 15px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+.button a:nth-child(2) {
+    background: rgba(0, 0, 0, 0.567); /* ปุ่ม My List ให้จางลงหน่อย */
+}
+
+
+/* 1. ต้องกำหนดความสูงให้ Carousel ถึงจะมองเห็นรูป */
+.carousel {
+    height: 450px !important; 
+    perspective: 800px; /* เพิ่มมิติความลึก */
+}
+
+/* 2. กำหนดขนาดรูปในแต่ละไอเทม */
+.carousel .carousel-item {
+    width: 250px; 
+    height: 350px;
+}
+
+.carousel .carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ป้องกันรูปเบี้ยว */
+    border-radius: 15px; /* เพิ่มความโค้งมน */
+}
+
+
+.trailer {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.174); /* ปรับความเข้มของพื้นหลัง (0.5 คือดำโปร่งแสง) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.5s;
+    
+    /* บรรทัดนี้คือเวทมนตร์ที่ทำให้พื้นหลังเบลอครับ */
+    backdrop-filter: blur(20px); 
+    -webkit-backdrop-filter: blur(20px); /* สำหรับรองรับเบราว์เซอร์ Safari */
+}
+
+
+
+.trailer.active {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+
+.trailer video {
+    max-width: 900px;
+    outline: none;
+}
+
+/* ปุ่มปิด (Close) */
+.close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    cursor: pointer;
+    filter: invert(1); /* ถ้าไอคอนสีดำให้เปลี่ยนเป็นสีขาว */
+    max-width: 32px;
+}
+
+
+/* --- ส่วนที่หายไป: ใช้สำหรับสลับการแสดงผลเนื้อหาหนัง --- */
+
+/* 1. ซ่อนเนื้อหาของทุกเรื่องไว้เป็นค่าเริ่มต้น */
+.content {
+    display: none;
+    visibility: hidden;
+    transform: scale(0.5);
+    opacity: 0;
+    transition: 0.5s ease;
+}
+
+/* 2. แสดงเนื้อหาเฉพาะเรื่องที่มีคลาส active เท่านั้น */
+.content.active {
+    display: block;
+    visibility: visible;
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* ปรับสีตัวอักษรใน Body ให้เป็นสีขาวเพื่อให้มองเห็นชัดบนพื้นหลังดำ */
+body {
+    color: #ffffff !important;
+}
+
+/* ตรวจสอบความเรียบร้อยของ Banner */
+.banner {
+    background-color: #000; /* กันเหนียวถ้าหารูปไม่เจอหน้าจอจะไม่ขาว */
+}
+
+
+
+/*-------------------ส่วนของหน้าที่2 หมวดหมู่ดูหนังและจองที่นั่ง-----------------------*/
+
+
+
+header {
+    position: fixed; /* ทำให้ติดอยู่กับหน้าจอ  Sticky Header สลับหมวดหมู่*/
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%; /* ปรับให้ตรงกับ Padding ของ Movie Section */
+    z-index: 10000;  /* มั่นใจว่าอยู่เหนือทุกอย่าง แม้แต่ Modal */
+    transition: 0.5s;
+    background: rgba(0, 0, 0, 0.1); /* เริ่มต้นแบบโปร่งใส */
+    backdrop-filter: blur(0px);
+}
+
+/* เอฟเฟกต์เมื่อเลื่อนหน้าจอลงมา (เราจะใช้ JS ช่วยเติมคลาสนี้) */
+header.sticky {
+    background: rgba(0, 0, 0, 0.9); /* พื้นหลังเข้มขึ้นเพื่อให้เห็นเมนูชัด */
+    padding: 10px 8%;
+    backdrop-filter: blur(10px); /* เบลอพื้นหลังแบบกระจกฝ้า */
+    border-bottom: 1px solid rgba(255, 61, 0, 0.3); /* เส้นใต้บางๆ สีส้มตามธีม */
+}
+
+
+/* ถ้า Banner โดนเมนูทับ ให้แก้ที่ตัว Banner */
+.banner {
+    padding-top: 100px; /* เว้นที่ว่างให้ Header ที่ลอยอยู่ */
+}
+
+header ul li a:hover {
+    color: #ff3d00; /* เปลี่ยนเป็นสีส้มเมื่อเมาส์วาง */
+    text-shadow: 0 0 10px rgba(255, 61, 0, 0.5);
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Movie Grid */
+.movie-section { 
+    padding: 50px 8%; 
+    background: #000; 
+}
+h2.section-title  {
+    color: #ffffff;      /* เปลี่ยนเป็นสีส้มตามธีมเว็บคุณ */
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+    margin-left: 20px;   /* ขยับให้ตรงกับแนวรูปหนัง */
+    letter-spacing: 2px; /* เพิ่มระยะห่างระหว่างตัวอักษรให้ดูหรู */
+}
+
+h2.section-title:hover{
+    color: #ff3d00; /* เปลี่ยนเป็นสีส้มเมื่อเมาส์วาง */
+    text-shadow: 0 0 10px rgba(255, 61, 0, 0.5);
+}
+
+.section-title { 
+    color: #fff; 
+    margin-bottom: 10px; 
+    font-size: 2rem; 
+}
+
+/* ส่วนของคอนเทนเนอร์หลัก */
+.movie-section {
+    padding: 40px 6.5%;
+    background: #000;
+}
+
+.movie-grid { 
+    display: flex;            /* บังคับเรียงแถวหน้ากระดาน */
+    overflow-x: auto;         /* เปิดการเลื่อน (Scroll) แนวนอน */
+    gap: 20px;                /* ระยะห่างระหว่างหนังแต่ละเรื่อง */
+    padding: 10px 0;
+    scroll-behavior: smooth;  /* เลื่อนแบบลื่นไหล */
+    scrollbar-width: none;    /* ซ่อนแถบเลื่อน (สำหรับ Firefox) */
+}
+
+
+/* ซ่อนแถบ Scrollbar (ถ้าอยากให้ดูสะอาดตาเหมือน Netflix) */
+.movie-grid::-webkit-scrollbar {
+    display: none;
+}
+.movie-grid::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+.movie-grid::-webkit-scrollbar-track {
+    background: #222;
+}
+
+
+/* ปรับขนาด Card ให้คงที่ในแถว */
+.movie-card { 
+    flex: 0 0 250px;          /* สำคัญ!: ล็อคความกว้างไว้ที่ 200px ไม่ให้โดนบีบ */
+    background: #111;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.movie-card:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+ }
+.movie-card img { 
+    width: 100%;
+    height: 400px; /* กำหนดความสูงคงที่ตามที่คุณต้องการ */
+    object-fit: cover; /* บังคับให้รูปเต็มกรอบโดยไม่เสียสัดส่วน (ไม่ยืดไม่เบี้ยว) */
+    display: block;
+    border-bottom: 2px solid var(--primary); /* เพิ่มเส้นใต้รูปให้ดูมีอะไร */
+}
+.card-info { 
+    padding: 10px;
+    background: #111;
+    flex-grow: 2; /* ดันให้พื้นที่ที่เหลือเท่ากัน */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    flex-direction: column; /* บังคับให้เรียงจากบนลงล่าง */
+    align-items: center;    /* จัดให้อยู่ตรงกลางแนวนอน */
+    gap: 8px;               /* ระยะห่างระหว่าง h3 กับ h4 (ปรับได้ตามชอบ) */
+}
+
+
+.card-info h3 {
+    font-size: 0.9rem;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.card-info h3:hover {
+    color: #be9f00; /* เปลี่ยนเป็นสีส้มเมื่อเมาส์วาง */
+    text-shadow: 0 0 10px rgba(255, 61, 0, 0.5);
+
+}
+.card-info h6 {
+    color: #ffffff81;
+    font-size: 1rem;
+    font-weight: 400;
+    margin: 0;
+}
+
+
+
+
+/* เอฟเฟกต์เวลาเอาเมาส์วาง */
+.movie-card:hover {
+    transform: translateY(-10px); /* ลอยขึ้นข้างบน */
+    box-shadow: 0 10px 20px rgba(255, 55, 0, 0.2); /* เงาสีส้มตามสีหลักของคุณ */
+}
+
+
+
+/* Modal Styles */
+.modal { 
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,0.8); 
+    backdrop-filter: blur(8px); 
+    justify-content: center; 
+    align-items: center; 
+}
+
+.modal-content { 
+    background: #1a1a1a; 
+    padding: 40px; 
+    border-radius: 15px; 
+    color: #fff; 
+    width: 400px; 
+    text-align: center; 
+}
+.modal-buttons { 
+    display: flex; 
+    gap: 10px; 
+    margin-top: 20px; 
+    justify-content: center; 
+}
+.btn-book, .btn-confirm { 
+    background: #ff3d00; 
+    border: none; 
+    padding: 10px 20px; 
+    color: #fff;
+    border-radius: 5px; 
+    cursor: pointer; 
+}
+.btn-cancel { 
+    background: #444; 
+    border: none;
+    padding: 10px 20px; 
+    color: #fff; 
+    border-radius: 5px; 
+    cursor: pointer; 
+}
+
+/* Seat Map (60 seats) */
+.seat-map { 
+    display: grid; 
+    grid-template-columns: repeat(10, 1fr); 
+    gap: 10px; 
+    margin: 20px 0; 
+}
+.seat { 
+    width: 25px; 
+    height: 25px; 
+    background: #444; 
+    border-radius: 5px; 
+    cursor: pointer; 
+}
+.seat.selected { 
+    background: #ff3d00; 
+}
+.screen { 
+    background: #fff; 
+    height: 5px; 
+    margin-bottom: 20px; 
+    box-shadow: 0 3px 10px rgba(255,255,255,0.5); }
+
+/* Ticket Container */
+.ticket {
+    display: flex;
+    width: 600px;
+    height: 250px;
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    color: #000;
+}
+
+.ticket-left {
+    flex: 2;
+    padding: 30px;
+    border-right: 2px dashed #ccc;
+    text-align: left;
+}
+
+.ticket-left h1 { font-size: 1.5rem; margin-bottom: 20px; color: #ff3d00; text-transform: uppercase; }
+.ticket-info p { margin: 5px 0; font-weight: 500; color: #555; }
+.ticket-info span { color: #000; font-weight: bold; }
+
+.ticket-right {
+    flex: 1;
+    background: #f8f8f8;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.qr-code img { width: 100px; margin-bottom: 10px; }
+.ticket-right p { font-size: 0.7rem; color: #888; text-transform: uppercase; margin-bottom: 15px; }
+
+.btn-close-ticket {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+/* รอยปรุตรงตั๋ว */
+.ticket-left { position: relative; }
+.ticket-left::before, .ticket-left::after {
+    content: '';
+    position: absolute;
+    right: -10px;
+    width: 20px;
+    height: 20px;
+    background: rgba(0,0,0,0.8); /* สีเดียวกับ Backdrop */
+    border-radius: 50%;
+}
+.ticket-left::before { top: -10px; }
+.ticket-left::after { bottom: -10px; }
+
+
+
+/* -------------------------inema Chat AI (หน้าแนะนำหนังอัจฉริยะ)---------------------------*/
+
+/* AI Chat Section */
+/*--------------------------------แต่งเลือกคาแลคเตอรืเอไอ----------------------------------------*/
+
+.chat-container {
+    display: flex;
+    max-width: 1100px;
+    margin: 30px auto;
+    height: 600px;
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+/* Sidebar */
+.ai-sidebar {
+    width: 280px;
+    background: #181818;
+    border-right: 1px solid #333;
+}
+
+.ai-sidebar h3 {
+    padding: 20px;
+    color: #ff3d00;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #333;
+}
+
+.ai-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    gap: 12px;
+}
+
+.ai-item img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.ai-item.active {
+    background: #ff0909;
+    border-left: 4px solid #414141;
+}
+
+.ai-name {
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+
+
+.ai-chat-section {
+    padding: 60px 8%;
+    background: url(./images/backmovie.jpg);
+    background-size: cover;
+    text-align: center;
+}
+
+
+
+
+/* Chat Main Area */
+.chat-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #464646;
+}
+
+.chat-header {
+    padding: 15px 25px;
+    background: #181818;
+    border-bottom: 1px solid #333;
+}
+
+#currentAIName { color: #fff; font-weight: bold; display: block; }
+#currentAIStatus { color: #888; font-size: 0.75rem; }
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message { 
+    padding: 10px 15px; 
+    border-radius: 10px; 
+    max-width: 75%; 
+    font-size: 0.9rem; 
+}
+.ai-message { 
+    align-self: flex-start; 
+    background: #222; 
+    color: #fff; 
+}
+.user-message { 
+    align-self: flex-end; 
+    background: #ff3d00; 
+    color: #fff; 
+}
+
+.chat-input-area { 
+    padding: 20px; 
+    display: flex; 
+    gap: 10px; 
+    background: #111; 
+}
+
+.chat-input-area input { 
+    flex: 1; 
+    background: #222; 
+    border: 1px solid #333; 
+    padding: 10px; 
+    color: #fff; 
+    border-radius: 5px; 
+}
+.btn-send { 
+    background: #ff3d00; 
+    color: #fff; 
+    border: none; 
+    padding: 0 20px; 
+    border-radius: 5px; 
+    cursor: pointer; }
+
+
+/*-----------------------Mood Board & Reviews------------------------------*/
+/* Layout พื้นฐาน */
+.container { 
+    max-width: 1300px; 
+    margin: 0 auto; 
+    padding: 0 20px; 
+}
+
+.mood-board-section { 
+    padding: 60px 0; 
+    background: #000; 
+    color: #fff; 
+    font-family: 'Segoe UI', sans-serif; 
+}
+
+/* ระบบ Grid: แบ่งเป็น 3 คอลัมน์ */
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+/* การ์ดรีวิวปกติ */
+.mood-card {
+    background: #111;
+    border-radius: 12px;
+    border: 1px solid #333;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+    transition: transform 0.3s;
+}
+
+.mood-card:hover { transform: translateY(-5px); }
+
+/* --- กฎสำคัญ: รีวิวไม่มีรูปให้ยาวเต็ม 3 คอลัมน์ --- */
+.mood-card.no-image {
+    grid-column: span 3;
+}
+
+/* การจัดการรูปภาพ (Contain คือโชว์ทั้งรูป ไม่ Crop) */
+.mood-card img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    background: #080808;
+}
+
+/* ตกแต่งเนื้อหาภายในการ์ด */
+.mood-header { 
+    padding: 12px 18px; 
+    background: rgba(255,255,255,0.05); 
+    display: flex; 
+    gap: 10px; 
+    font-weight: bold; 
+}
+
+.mood-content { padding: 20px; }
+.rating-display { color: #ffcc00; margin-bottom: 8px; }
+.mood-content h3 { margin: 0 0 10px 0; font-size: 1.25rem; }
+.mood-content p { color: #ccc; line-height: 1.6; white-space: pre-wrap; margin: 0; }
+.reviewer { text-align: right; color: #555; font-size: 0.8rem; margin-top: 15px; }
+
+/* ส่วนของฟอร์มกรอกข้อมูล */
+.review-form-container { 
+    background: #111; 
+    padding: 30px; 
+    border-radius: 15px; 
+    border: 1px solid #333; 
+    margin-bottom: 50px; 
+}
+
+.review-inputs { display: flex; flex-direction: column; gap: 15px; }
+
+.review-inputs input, .review-inputs select, .review-inputs textarea { 
+    background: #1a1a1a; 
+    border: 1px solid #333; 
+    padding: 12px; 
+    color: #fff; 
+    border-radius: 6px; 
+    outline: none;
+}
+
+/* ระบบเลือกดาว */
+.star { font-size: 2.2rem; color: #333; cursor: pointer; transition: 0.2s; }
+.star.active { color: #ffcc00; }
+
+.btn-post { 
+    background: #17a2b8; 
+    color: #fff; 
+    border: none; 
+    padding: 15px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    font-size: 1rem;
+}
+
+/* การปรับขนาดหน้าจอ (Responsive) */
+@media (max-width: 992px) {
+    .mood-grid { grid-template-columns: repeat(2, 1fr); }
+    .mood-card.no-image { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+    .mood-grid { grid-template-columns: 1fr; }
+    .mood-card.no-image { grid-column: span 1; }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40 px; /*เพิ่มช่องวางซ้ายและขวากันเนื้อหาชิดขอบ*/
+}
+
+/* 2. เพิ่มระยะห่าง "ภายใน" การ์ดข้อความ (Padding) */
+.mood-card.no-image .mood-content {
+    padding: 30px 40px; /* เพิ่มช่องว่างด้านในให้กว้างขึ้นสำหรับรีวิวที่มีแต่ข้อความ */
+}
+
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* แบ่ง 3 คอลัมน์ */
+    gap: 30px;
+    margin-top: 30px;
+}
+
+
+/* 4. ปรับแต่งความสวยงามเพิ่มเติมสำหรับคลาส no-image */
+.mood-card.no-image {
+    grid-column: span 3; /* ยืดเต็มแถวตามกฎเดิม */
+    margin-bottom: 10px; /* เพิ่มระยะห่างด้านล่างก่อนจะขึ้นแถวใหม่ที่มีรูป */
+    border-left: 5px solid #17a2b8; /* ตัวอย่าง: เพิ่มแถบสีด้านข้างให้ดูเด่นขึ้น (ถ้าชอบ) */
+}
+
+.mood-card {
+    background: #111;
+    border-radius: 10px;
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+/* กฎสำหรับยืดเต็มแถว */
+.mood-card.no-image {
+    grid-column: span 3;
+}
+
+.mood-card img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain; /* รูปไม่โดนตัด */
+    background: #000;
+}
+
+.mood-header { 
+    padding: 10px; 
+    background: #222; 
+    display: flex; 
+    gap: 8px; 
+    font-weight: bold; 
+
+}
+.mood-content { 
+    padding: 15px; 
+}
+
+.rating-display { 
+    color: #ffcc00; 
+    margin-bottom: 5px; 
+}
+
+.reviewer { 
+    text-align: right; 
+    color: #777; 
+    font-size: 0.8rem; 
+}
+
+/* ระบบดาว */
+.star { 
+    font-size: 2rem; 
+    color: #444; 
+    cursor: pointer; 
+}
+
+.star.active { 
+    color: #ffcc00; 
+}
+
+
+
+/********************My Cinema********************/
+
+.my-cinema-section {
+    padding: 60px 0;
+    background: #000000; /*พื้นหลังทั้งหมด*/
+    color: #ffffff;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.section-title {
+    padding: 10px 0;      /* ระยะห่างภายใน (เก็บไว้เหมือนเดิมได้) */
+    margin-top: 30px;     /* ขยับหัวข้อลงมาจากด้านบน */
+    margin-bottom: 40px;  /* เพิ่มระยะห่างระหว่างหัวข้อ กับ ตัวตั๋วหนังด้านล่าง */
+    display: block;       /* มั่นใจว่ามันเป็น block เพื่อให้ค่า margin ทำงานได้เต็มที่ */
+    text-align: left;     /* บังคับให้ชิดซ้ายตามที่คุณต้องการ */
+    
+}
+
+
+/* ดีไซน์ตั๋วหนัง */
+.ticket-visual {
+    display: flex;
+    background: #1a1a1a;
+    border-radius: 20px;
+    border: 1px solid#333;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+
+/*"คำสั่งที่่ในแม่*/
+.info-row .label {
+    color: #ef1818;
+}
+
+.info-row .value {
+    color: #8c8c8c;
+    font-size: 18px;
+}
+
+
+/*รอยเว้าวงกลมของตั๋ว*/
+.ticket-visual::before, .ticket-visual::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #000;
+    border-radius: 50%;
+    left: 30%;
+    margin-left: -15px;
+    z-index: 2;
+}
+
+.ticket-visual::before { 
+    top: -15px 
+}
+.ticket-visual::after {
+    bottom: -15px;
+}
+
+/*ส่วนซ้าย*/
+.ticket-left {
+    width: 45%;
+    background: url(./images/backmovie.jpg);
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 3px dashed #ffffff; /*เส้นรอยปรุ*/
+    
+}
+
+
+
+.profile-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid #17a2b8;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.profile-circle img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+
+/* ส่วนขวา */
+.ticket-right {
+    flex: 1;
+    padding: 40px 30px; /* เพิ่มระยะซ้ายขวาให้ดูโปร่งขึ้น */
+    position: relative;
+    display: flex;             /* ใช้ flex เพื่อควบคุมทิศทาง */
+    flex-direction: column;    /* เรียงจากบนลงล่าง */
+    align-items: flex-start;   /* บังคับให้ลูกทุกตัวชิดซ้าย (สำคัญมาก) */
+    text-align: left;          /* บังคับให้ตัวหนังสือชิดซ้าย */
+    background: #ffffff;       /* เปลี่ยนพื้นหลังเป็นสีขาวตามรูปที่คุณส่งมา */
+}
+
+.admission-label {
+    background: rgba(23, 162, 184, 0.1);
+    color: #17a2b8;
+    padding: 5px 15px;
+    display: inline-block;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.info-row { 
+    margin-bottom: 20px; 
+    border-bottom: 1px solid #333; padding-bottom: 10px; 
+}
+.label { 
+    color: #666; 
+    font-size: 0.7rem; 
+    display: block; 
+    margin-bottom: 5px; 
+}
+.value { 
+    font-size: 1.2rem; 
+    font-weight: bold; 
+}
+
+
+.quote-box { 
+    margin-top: 30px; 
+    font-style: italic; 
+    color: #ccc; 
+}
+
+.ticket-footer {
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.barcode { 
+    font-family: 'monospace'; 
+    color: #444; 
+    font-size: 1.2rem; 
+}
+
+.btn-print {
+    background: #e34335;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 50px; /* เขยิบจากตำแหน่งปกติมาทางขวา 50px */
+}
+
+
+
+/********************About Us********************/
+
+.about-section {
+    padding: 100px 0;
+    background: #000;
+    color: #fff;
+}
+
+/* หัวข้อที่ปรับแต่งให้ขยับได้อิสระตามที่คุณเคยถาม */
+.section-title {
+    font-size: 2.5rem;
+    letter-spacing: 5px;
+    margin-bottom: 60px; /* ระยะห่างจากเนื้อหาข้างล่าง */
+    border-left: 5px solid #da2626;
+    padding-left: 20px;
+}
+
+.about-text h2 {
+    color: #df3434;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: #888;
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 50px;
+}
+
+/* การจัดวาง Grid แบบชิดซ้าย (Text-align: left) */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background: #111;
+    padding: 30px;
+    border: 1px solid #222;
+    border-radius: 4px; /* เน้นความเหลี่ยมแบบทางการ */
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    border-color: #17a2b8;
+    transform: translateY(-5px);
+}
+
+.feature-num {
+    color: #17a2b8;
+    font-family: serif;
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+
+/*ส่วน footer*/
+.footer-section {
+    background: #171717; 
+    padding: 30px 0;
+    border-top: 1px solid #100101;
+}
+
+.footer-section .section-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 50px;
+    
+    /* ใช้ Flexbox เพื่อจัดวางแนวนอน */
+    display: flex;
+    justify-content: space-between; /* กระจาย ซ้าย-กลาง-ขวา ให้ห่างกัน */
+    align-items: center;            /* จัดให้อยู่กึ่งกลางในแนวตั้ง */
+}
+
+/* 1. ส่วน Copyright (ฝั่งซ้าย) */
+.copyright-text {
+    color: #ffffff;
+    font-size: 1rem;
+    margin: 0;
+    flex: 1; /* ช่วยคุมพื้นที่ฝั่งซ้าย */
+    transition: color 0.3s;
+}
+
+.policy-link:hover {
+    color: #f7220f;
+}
+
+/* 2. ส่วน Social Icons (ตรงกลาง) */
+.social-link-list {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex: 1; /* ดันให้อยู่กึ่งกลางหน้าจอพอดี */
+}
+
+.social-link {
+    color: #ffffff;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+.social-link:hover {
+    color: #f7220f; /* เปลี่ยนสีเมื่อเอาเมาส์ไปชี้ */
+}
+
+/* 3. ส่วน Policy Links (ฝั่งขวา) */
+.policy-text {
+    color: #ffffff;
+    font-size: 1rem;
+    margin: 0;
+    flex: 1;
+    text-align: right; /* บังคับให้ข้อความชิดขวา */
+    transition: color 0.3s;
+}
+
+.copyright-text:hover {
+    color: #f7220f;
+}
+
+.policy-link {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.policy-link:hover {
+    text-decoration: underline;
+}
+
+.separator {
+    margin: 0 8px;
+    color: #181818;
+}
+
